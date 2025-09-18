@@ -1,103 +1,227 @@
+"use client";
 import Image from "next/image";
+import { BiSolidBriefcaseAlt2, BiUser } from "react-icons/bi";
+import { FaLocationCrosshairs } from "react-icons/fa6";
+import { FiFileText, FiPhone, FiPlus } from "react-icons/fi";
+import { GoMail } from "react-icons/go";
+import { products } from "../data/products";
+import ProductCard from "@/components/ProductCard";
+import { MdHomeWork } from "react-icons/md";
+import { useState } from "react";
+import { RxCross2 } from "react-icons/rx";
+import { faqData } from "../data/fraqData";
+import Link from "next/link";
 
 export default function Home() {
+  const [openIndex, setOpenIndex] = useState<number | null>(null);
+
+  const toggleIndex = (index: number) => {
+    setOpenIndex(openIndex === index ? null : index);
+  };
+
   return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
+    <div className="relative flex flex-col min-h-screen">
+      {/* Hero Section */}
+      <div className="p-4 relative flex flex-col items-center justify-center min-h-[450px]">
+        {/* Background Image */}
         <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
+          src="/landing-img.jpg"
+          alt="Landing Background"
+          fill
+          className="object-cover -z-10"
           priority
         />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              src/app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+        {/* Content */}
+        <h1 className="text-3xl font-semibold text-white mb-2 drop-shadow text-center">
+          Find Your Perfect Land Properties
+        </h1>
+        <p className="mb-6 text-white drop-shadow text-center">
+          Discover premium land properties for sale across prime locations
+        </p>
+
+        {/* Form */}
+        <div className="bg-white border border-[#D9D9D9] p-8 rounded-xl shadow-lg max-w-3xl w-full">
+          <form className="flex flex-col">
+            {/* Location */}
+            <div className="flex gap-4">
+              <div className="flex items-center border border-[#B9B9B9] rounded-lg p-3">
+                <FaLocationCrosshairs className="text-[#1E1E1E] mr-2" />
+                <select
+                  name="location"
+                  required
+                  className="w-full outline-none bg-transparent text-[#777777]"
+                >
+                  <option value="">Location</option>
+                  <option value="location1">Location 1</option>
+                  <option value="location2">Location 2</option>
+                </select>
+              </div>
+
+              {/* Name */}
+              <div className="flex items-center border border-[#B9B9B9] rounded-lg p-3">
+                <BiUser className="text-[#1E1E1E] mr-2" />
+                <input
+                  type="text"
+                  name="name"
+                  placeholder="Name"
+                  required
+                  className="w-full outline-none bg-transparent text-[#777777]"
+                />
+              </div>
+
+              {/* Email */}
+              <div className="flex items-center border border-[#B9B9B9] rounded-lg p-3">
+                <GoMail className="text-[#1E1E1E] mr-2" />
+                <input
+                  type="email"
+                  name="email"
+                  placeholder="Email"
+                  required
+                  className="w-full outline-none bg-transparent text-[#777777]"
+                />
+              </div>
+
+              {/* Phone */}
+              <div className="flex items-center border border-[#B9B9B9] rounded-lg p-3">
+                <FiPhone className="text-[#1E1E1E] mr-2" />
+                <input
+                  type="tel"
+                  name="phone"
+                  placeholder="Phone"
+                  required
+                  className="w-full outline-none bg-transparent text-[#777777]"
+                />
+              </div>
+            </div>
+
+            <div className="flex justify-end">
+              {/* Button on its own row */}
+              <button
+                type="submit"
+                className="p-3 bg-blue-700 text-white font-semibold rounded-lg hover:bg-blue-800 transition mt-2"
+              >
+                Send Message
+              </button>
+            </div>
+          </form>
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
+      </div>
+
+      {/* Properties Section */}
+      <div className="py-8 px-2 bg-white flex flex-col items-center min-h-screen">
+        <h1 className="text-[#000000] font-semibold pb-2">
+          Featured Properties
+        </h1>
+        <p className="text-[#777777]">
+          Discover premium land properties for sale across prime locations
+        </p>
+        <div className="py-8 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
+          {products.slice(0, 10).map((product) => (
+            <ProductCard key={product.id} {...product} />
+          ))}
+        </div>
+        <button className="px-4 py-2 bg-blue-700 text-white rounded-lg hover:bg-blue-800 transition">
+          <Link href="/properties">View All Properties</Link>
+        </button>
+      </div>
+
+      {/* How It Works Section */}
+      <div className="p-8 bg-white flex flex-col items-center">
+        <h1 className="text-[#000000] font-semibold pb-2">How It Works</h1>
+        <p className="text-[#777777] text-center mb-6">
+          How to purchase a property
+        </p>
+
+        <div className="flex flex-col md:flex-row items-center justify-center gap-8">
+          <div className="flex flex-col items-center text-center">
+            <div className="bg-blue-100 text-blue-700 w-12 h-12 flex items-center justify-center rounded-full mb-4">
+              <MdHomeWork size={24} />
+            </div>
+            <h1 className="text-[#1E1E1E] font-semibold mb-2">
+              Select A Property
+            </h1>
+            <p className="text-[#777777] text-xs max-w-2xs">
+              Reserve the property, and complete the checkout form to make a
+              deposit of $$$ to reserve the parcel.
+            </p>
+          </div>
+          <div className="flex flex-col items-center text-center">
+            <div className="bg-blue-100 text-blue-700 w-12 h-12 flex items-center justify-center rounded-full mb-4">
+              <FiFileText size={24} />
+            </div>
+            <h1 className="text-[#1E1E1E] font-semibold mb-2">
+              Sign Agreement
+            </h1>
+            <p className="text-[#777777] text-xs max-w-2xs">
+              We will then prepare a land purchase agreement for your review.
+              Sign and return.
+            </p>
+          </div>
+          <div className="flex flex-col items-center text-center">
+            <div className="bg-blue-100 text-blue-700 w-12 h-12 flex items-center justify-center rounded-full mb-4">
+              <BiSolidBriefcaseAlt2 size={24} />
+            </div>
+            <h1 className="text-[#1E1E1E] font-semibold mb-2">
+              Close On Property{" "}
+            </h1>
+            <p className="text-[#777777] text-xs max-w-2xs">
+              We&apos;ll begin the closing process either in-house or through a
+              third party like a title company to complete the land sale.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      {/* Frequently Asked Questions Section */}
+      <div className="p-8 bg-white flex flex-col items-center">
+        <h1 className="text-[#000000] font-semibold pb-2">
+          Frequently Asked Questions
+        </h1>
+
+        <ul className="w-full p-8 max-w-2xl space-y-4">
+          {faqData.slice(0, 4).map((faq, index) => (
+            <li
+              key={index}
+              className="border border-gray-200 rounded-lg overflow-hidden"
+            >
+              <button
+                onClick={() => toggleIndex(index)}
+                className="flex justify-between items-center w-full px-4 py-3 text-left text-gray-700 font-medium hover:bg-gray-50 transition"
+              >
+                {faq.question}
+                {openIndex === index ? (
+                  <RxCross2 color="#1A5DC9" />
+                ) : (
+                  <FiPlus color="#1A5DC9" />
+                )}
+              </button>
+              {openIndex === index && (
+                <div className="px-4 py-2 text-gray-600 text-sm ">
+                  {faq.answer}
+                </div>
+              )}
+            </li>
+          ))}
+        </ul>
+        <button className="px-4 py-2 bg-blue-700 text-white rounded-lg hover:bg-blue-800 transition">
+          <Link href="/all-faqs">View All FAQs</Link>
+        </button>
+      </div>
+
+      {/* Ready To Find Your Perfect Property? */}
+      <div className="p-8 bg-[#1A5DC9] flex flex-col items-center rounded-3xl mx-8  my-8">
+        <h1 className="text-[#FFFFFF] font-semibold pb-2">
+          Ready To Find Your Perfect Property?
+        </h1>
+        <p className="text-[#D9D9D9] text-center text-sm mb-6">
+          Join thousands of customers who found their dream properties with us{" "}
+        </p>
+
+        <button className="px-4 py-2 bg-[#FFFFFF] text-[#1A5DC9] rounded-lg">
+          <Link href="/visit">Get Started Today</Link>
+        </button>
+      </div>
     </div>
   );
 }
